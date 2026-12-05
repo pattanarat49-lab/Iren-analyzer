@@ -1,6 +1,6 @@
 # IREN probability backtest (alpaca data)
 
-Generated 2026-12-04T11:10:50+00:00 · data 2024-12-04T14:30:00+00:00 → 2026-12-03T20:59:00+00:00
+Generated 2026-12-05T03:44:19+00:00 · data 2024-12-04T15:45:00+00:00 → 2026-12-04T21:00:00+00:00
 
 > For education only. Not financial advice. Past out-of-sample results do not guarantee
 > future performance. No trading costs or slippage are modelled.
@@ -14,91 +14,94 @@ to beat the baseline with 95 % confidence (day-block bootstrap) on at least 20 t
 
 | Horizon | Best model | Accuracy | Baseline acc. | Brier | Baseline Brier | Brier diff 95% CI | AUC | Test days | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| 5m | lgbm | 0.520 | 0.521 | 0.2488 | 0.2496 | [-0.00108, -0.00049] | 0.516 | 250 | ⚠️ **no proven edge** |
-| 15m | lgbm | 0.516 | 0.519 | 0.2493 | 0.2497 | [-0.00075, +0.00009] | 0.516 | 250 | ⚠️ **no proven edge** |
-| 1h | logreg | 0.504 | 0.519 | 0.2499 | 0.2498 | [-0.00021, +0.00044] | 0.496 | 250 | ⚠️ **no proven edge** |
-| eod | logreg | 0.518 | 0.449 | 0.2511 | 0.2506 | [-0.00270, +0.00403] | 0.529 | 250 | ⚠️ **no proven edge** |
+| 5m | logreg | 0.523 | 0.521 | 0.2488 | 0.2496 | [-0.00102, -0.00049] | 0.518 | 250 | ✅ edge |
+| 15m | lgbm | 0.515 | 0.519 | 0.2495 | 0.2497 | [-0.00069, +0.00030] | 0.515 | 250 | ⚠️ **no proven edge** |
+| 1h | logreg | 0.497 | 0.519 | 0.2500 | 0.2498 | [-0.00014, +0.00052] | 0.495 | 250 | ⚠️ **no proven edge** |
+| eod | logreg | 0.526 | 0.488 | 0.2508 | 0.2503 | [-0.00279, +0.00351] | 0.532 | 250 | ⚠️ **no proven edge** |
 
 ## 5m (5 นาที)
 
-- Test rows: 96,994 over 250 days; share of "up": 0.479
-- Verdict: ความแม่นยำของโมเดลไม่สูงกว่าการเดาแบบง่าย
+- Test rows: 97,016 over 250 days; share of "up": 0.479
+- Verdict: โมเดลดีกว่าการเดาแบบง่ายอย่างมีนัยสำคัญในการทดสอบย้อนหลังแบบ walk-forward
 
 | Model | Accuracy | Brier | Log loss | AUC | Brier skill | Confident share (p≥0.55 or ≤0.45) | Confident accuracy | Mean signed fwd return (bp) |
 |---|---|---|---|---|---|---|---|---|
 | baseline | 0.521 | 0.2496 | 0.6923 | – | – | – | – | – |
-| logreg | 0.523 | 0.2488 | 0.6906 | 0.518 | 0.0032 | 0.024 | 0.625 | 1.11 |
-| lgbm | 0.520 | 0.2488 | 0.6906 | 0.516 | 0.0032 | 0.045 | 0.581 | 0.91 |
+| logreg | 0.523 | 0.2488 | 0.6907 | 0.518 | 0.0030 | 0.023 | 0.624 | 1.10 |
+| lgbm | 0.517 | 0.2489 | 0.6907 | 0.516 | 0.0028 | 0.059 | 0.563 | 0.61 |
 
-Calibration (lgbm): predicted vs observed frequency of "up"
+Calibration (logreg): predicted vs observed frequency of "up"
 
 | Predicted bin | Mean predicted | Observed | Rows |
 |---|---|---|---|
-| 0.1–0.2 | 0.188 | 0.049 | 122 |
-| 0.2–0.3 | 0.234 | 0.162 | 650 |
-| 0.3–0.4 | 0.372 | 0.389 | 162 |
-| 0.4–0.5 | 0.477 | 0.476 | 71,358 |
-| 0.5–0.6 | 0.514 | 0.499 | 24,670 |
-| 0.6–0.7 | 0.606 | 0.344 | 32 |
+| 0.0–0.1 | 0.095 | 0.000 | 2 |
+| 0.1–0.2 | 0.160 | 0.065 | 124 |
+| 0.2–0.3 | 0.233 | 0.191 | 466 |
+| 0.3–0.4 | 0.355 | 0.327 | 343 |
+| 0.4–0.5 | 0.482 | 0.476 | 78,870 |
+| 0.5–0.6 | 0.511 | 0.504 | 17,097 |
+| 0.6–0.7 | 0.614 | 0.621 | 29 |
+| 0.7–0.8 | 0.746 | 0.518 | 85 |
 
 ## 15m (15 นาที)
 
-- Test rows: 96,984 over 250 days; share of "up": 0.481
+- Test rows: 97,006 over 250 days; share of "up": 0.481
 - Verdict: Brier score ของโมเดลไม่ได้ดีกว่าการเดาแบบง่าย (base rate) อย่างมีนัยสำคัญทางสถิติ
 
 | Model | Accuracy | Brier | Log loss | AUC | Brier skill | Confident share (p≥0.55 or ≤0.45) | Confident accuracy | Mean signed fwd return (bp) |
 |---|---|---|---|---|---|---|---|---|
 | baseline | 0.519 | 0.2497 | 0.6925 | – | – | – | – | – |
-| logreg | 0.516 | 0.2495 | 0.6921 | 0.510 | 0.0007 | 0.021 | 0.567 | 1.00 |
-| lgbm | 0.516 | 0.2493 | 0.6918 | 0.516 | 0.0014 | 0.024 | 0.604 | 0.93 |
+| logreg | 0.513 | 0.2496 | 0.6923 | 0.509 | 0.0004 | 0.023 | 0.549 | 0.56 |
+| lgbm | 0.515 | 0.2495 | 0.6921 | 0.515 | 0.0009 | 0.035 | 0.554 | 0.82 |
 
 Calibration (lgbm): predicted vs observed frequency of "up"
 
 | Predicted bin | Mean predicted | Observed | Rows |
 |---|---|---|---|
-| 0.2–0.3 | 0.294 | 0.152 | 99 |
-| 0.3–0.4 | 0.355 | 0.385 | 1,231 |
-| 0.4–0.5 | 0.482 | 0.479 | 72,081 |
-| 0.5–0.6 | 0.514 | 0.494 | 23,573 |
+| 0.2–0.3 | 0.285 | 0.140 | 129 |
+| 0.3–0.4 | 0.360 | 0.405 | 1,300 |
+| 0.4–0.5 | 0.482 | 0.480 | 74,419 |
+| 0.5–0.6 | 0.515 | 0.491 | 21,139 |
+| 0.6–0.7 | 0.607 | 0.684 | 19 |
 
 ## 1h (1 ชั่วโมง)
 
-- Test rows: 96,939 over 250 days; share of "up": 0.481
+- Test rows: 96,962 over 250 days; share of "up": 0.481
 - Verdict: Brier score ของโมเดลไม่ได้ดีกว่าการเดาแบบง่าย (base rate) อย่างมีนัยสำคัญทางสถิติ
 
 | Model | Accuracy | Brier | Log loss | AUC | Brier skill | Confident share (p≥0.55 or ≤0.45) | Confident accuracy | Mean signed fwd return (bp) |
 |---|---|---|---|---|---|---|---|---|
 | baseline | 0.519 | 0.2498 | 0.6927 | – | – | – | – | – |
-| logreg | 0.504 | 0.2499 | 0.6930 | 0.496 | -0.0005 | 0.004 | 0.599 | 2.13 |
-| lgbm | 0.514 | 0.2501 | 0.6934 | 0.502 | -0.0013 | 0.031 | 0.506 | 2.69 |
+| logreg | 0.497 | 0.2500 | 0.6931 | 0.495 | -0.0008 | 0.006 | 0.504 | 1.25 |
+| lgbm | 0.514 | 0.2501 | 0.6933 | 0.497 | -0.0012 | 0.020 | 0.466 | 2.73 |
 
 Calibration (logreg): predicted vs observed frequency of "up"
 
 | Predicted bin | Mean predicted | Observed | Rows |
 |---|---|---|---|
-| 0.3–0.4 | 0.391 | 0.586 | 87 |
-| 0.4–0.5 | 0.492 | 0.486 | 75,071 |
-| 0.5–0.6 | 0.504 | 0.466 | 21,781 |
+| 0.3–0.4 | 0.376 | 0.130 | 23 |
+| 0.4–0.5 | 0.491 | 0.489 | 67,591 |
+| 0.5–0.6 | 0.504 | 0.463 | 29,348 |
 
 ## eod (จบวัน (ราคาปิด))
 
-- Test rows: 96,998 over 250 days; share of "up": 0.469
+- Test rows: 97,019 over 250 days; share of "up": 0.470
 - Verdict: Brier score ของโมเดลไม่ได้ดีกว่าการเดาแบบง่าย (base rate) อย่างมีนัยสำคัญทางสถิติ
 
 | Model | Accuracy | Brier | Log loss | AUC | Brier skill | Confident share (p≥0.55 or ≤0.45) | Confident accuracy | Mean signed fwd return (bp) |
 |---|---|---|---|---|---|---|---|---|
-| baseline | 0.449 | 0.2506 | 0.6943 | – | – | – | – | – |
-| logreg | 0.518 | 0.2511 | 0.6955 | 0.529 | -0.0020 | 0.206 | 0.540 | 13.62 |
-| lgbm | 0.483 | 0.2531 | 0.6994 | 0.482 | -0.0099 | 0.162 | 0.482 | -11.62 |
+| baseline | 0.488 | 0.2503 | 0.6937 | – | – | – | – | – |
+| logreg | 0.526 | 0.2508 | 0.6950 | 0.532 | -0.0022 | 0.220 | 0.535 | 16.97 |
+| lgbm | 0.506 | 0.2519 | 0.6972 | 0.497 | -0.0066 | 0.125 | 0.517 | -2.74 |
 
 Calibration (logreg): predicted vs observed frequency of "up"
 
 | Predicted bin | Mean predicted | Observed | Rows |
 |---|---|---|---|
-| 0.1–0.2 | 0.165 | 0.318 | 44 |
-| 0.2–0.3 | 0.272 | 0.375 | 259 |
-| 0.3–0.4 | 0.374 | 0.463 | 3,366 |
-| 0.4–0.5 | 0.474 | 0.445 | 39,912 |
-| 0.5–0.6 | 0.528 | 0.493 | 49,477 |
-| 0.6–0.7 | 0.626 | 0.432 | 3,839 |
-| 0.7–0.8 | 0.720 | 0.208 | 101 |
+| 0.1–0.2 | 0.169 | 0.237 | 38 |
+| 0.2–0.3 | 0.271 | 0.333 | 210 |
+| 0.3–0.4 | 0.372 | 0.467 | 3,346 |
+| 0.4–0.5 | 0.475 | 0.441 | 43,345 |
+| 0.5–0.6 | 0.527 | 0.500 | 44,941 |
+| 0.6–0.7 | 0.625 | 0.463 | 5,054 |
+| 0.7–0.8 | 0.719 | 0.235 | 85 |
